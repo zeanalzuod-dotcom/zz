@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حذاء ألترا سبيد الرياضي</title>
+    <style>
+        /* إعدادات عامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* شريط التنقل */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff4757;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #ff4757;
+        }
+
+        /* القسم الرئيسي (Hero Section) */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 0 50px;
+            position: relative;
+            background: radial-gradient(circle at 50% 50%, #2a2a2a 0%, #121212 100%);
+        }
+
+        /* النصوص والمعلومات */
+        .content {
+            flex: 1;
+            z-index: 2;
+            animation: slideInRight 1s ease-out;
+        }
+
+        .content h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            line-height: 1.2;
+            background: -webkit-linear-gradient(#ff4757, #ff6b81);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .content p {
+            font-size: 1.2rem;
+            color: #cccccc;
+            margin-bottom: 30px;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* اختيار المقاس */
+        .sizes {
+            margin-bottom: 30px;
+        }
+
+        .sizes h3 {
+            margin-bottom: 10px;
+            font-weight: normal;
+            color: #aaa;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .size-btn {
+            background: transparent;
+            border: 2px solid #333;
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .size-btn:hover {
+            border-color: #ff4757;
+            transform: translateY(-3px);
+        }
+
+        .size-btn.active {
+            background: #ff4757;
+            border-color: #ff4757;
+            box-shadow: 0 0 15px rgba(255, 71, 87, 0.5);
+        }
+
+        /* أزرار الإجراءات */
+        .btn {
+            background: #ff4757;
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(255, 71, 87, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background: #ff6b81;
+            box-shadow: 0 15px 25px rgba(255, 71, 87, 0.5);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* قسم الصورة والتأثيرات */
+        .image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* دائرة الخلفية المضيئة */
+        .circle {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: #ff4757;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.2;
+            animation: pulse 4s infinite alternate;
+        }
+
+        /* صورة الحذاء مع حركة الطفو */
+        .shoe-img {
+            max-width: 120%;
+            transform: rotate(-20deg);
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5));
+            animation: floatShoe 3s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        /* الحركات (Keyframes) */
+        @keyframes floatShoe {
+            0% { transform: translateY(0px) rotate(-20deg); }
+            50% { transform: translateY(-20px) rotate(-18deg); }
+            100% { transform: translateY(0px) rotate(-20deg); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.2; }
+            100% { transform: scale(1.2); opacity: 0.4; }
+        }
+
+        /* تصميم متجاوب للهواتف */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 100px;
+            }
+            .content h1 { font-size: 3rem; }
+            .size-options { justify-content: center; }
+            .shoe-img { max-width: 100%; margin-top: 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">ألترا سبيد</div>
+        <nav>
+            <ul>
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#">المنتجات</a></li>
+                <li><a href="#">التقنية</a></li>
+                <li><a href="#">تواصل معنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="content">
+            <h1>سرعة تتخطى<br>الحدود</h1>
+            <p>صُمم هذا الحذاء بتقنية ديناميكية هوائية لتوفير أقصى درجات الراحة والسرعة أثناء الجري. خفيف الوزن، قوي الأداء، ومصمم ليلفت الأنظار.</p>
+            <span class="price">$149.99</span>
+            
+            <div class="sizes">
+                <h3>اختر المقاس:</h3>
+                <div class="size-options">
+                    <button class="size-btn">40</button>
+                    <button class="size-btn active">41</button>
+                    <button class="size-btn">42</button>
+                    <button class="size-btn">43</button>
+                    <button class="size-btn">44</button>
+                </div>
+            </div>
+
+            <button class="btn" id="addToCartBtn">أضف إلى السلة</button>
+        </div>
+
+        <div class="image-container">
+            <div class="circle"></div>
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="حذاء رياضي أحمر" class="shoe-img" style="border-radius: 20px;">
+        </div>
+    </section>
+
+    <script>
+        // تفاعل اختيار المقاسات
+        const sizeButtons = document.querySelectorAll('.size-btn');
+        let selectedSize = '41'; // المقاس الافتراضي
+
+        sizeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // إزالة الفئة النشطة من جميع الأزرار
+                sizeButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // إضافة الفئة النشطة للزر المضغوط
+                button.classList.add('active');
+                selectedSize = button.textContent;
+            });
+        });
+
+        // تفاعل زر الإضافة إلى السلة
+        const addToCartBtn = document.getElementById('addToCartBtn');
+
+        addToCartBtn.addEventListener('click', () => {
+            // تأثير بصري للزر عند الضغط
+            addToCartBtn.textContent = 'تمت الإضافة بنجاح ✓';
+            addToCartBtn.style.background = '#2ed573';
+            addToCartBtn.style.boxShadow = '0 10px 20px rgba(46, 213, 115, 0.4)';
+            
+            // إعادة الزر لحالته الأصلية بعد 3 ثوانٍ
+            setTimeout(() => {
+                addToCartBtn.textContent = 'أضف إلى السلة';
+                addToCartBtn.style.background = '#ff4757';
+                addToCartBtn.style.boxShadow = '0 10px 20px rgba(255, 71, 87, 0.3)';
+            }, 3000);
+        });
+    </script>
+
+</body>
+</html>
